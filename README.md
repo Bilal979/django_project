@@ -27,7 +27,8 @@ pip install -r requirements.txt
 Copy `.env.example` to `.env` and fill in your values:
 
 ```bash
-cp .env.example .env
+cp .env.example .env   # Linux/macOS
+copy .env.example .env  # Windows PowerShell
 ```
 
 Required variables:
@@ -69,12 +70,31 @@ The API will be available at `http://localhost:8000/api/v1/`
 
 ---
 
+## API Documentation (Swagger UI)
+
+Once the server is running, interactive API documentation is available at:
+
+| URL | Description |
+|---|---|
+| `http://localhost:8000/api/docs/` | Swagger UI — try endpoints directly in the browser |
+| `http://localhost:8000/api/redoc/` | ReDoc — clean read-only reference |
+| `http://localhost:8000/api/schema/` | Raw OpenAPI 3.0 schema (JSON/YAML) |
+
+The schema is auto-generated from the view code and kept in sync automatically.
+
+---
+
 ## Running Tests
 
 ```bash
-# Run with SQLite (no MySQL required)
+# Linux/macOS
 DB_ENGINE=sqlite python manage.py test tests --verbosity=2
+
+# Windows PowerShell
+$env:DB_ENGINE="sqlite"; python manage.py test tests --verbosity=2
 ```
+
+> `DB_ENGINE=sqlite` is also set automatically when you run `python manage.py test`, so the above is only needed if you run tests some other way.
 
 ---
 

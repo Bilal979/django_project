@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "drf_spectacular",
     "apps.jobs",
     "apps.api",
     "apps.extraction",
@@ -109,6 +110,23 @@ REST_FRAMEWORK = {
         "rest_framework.parsers.JSONParser",
     ],
     "EXCEPTION_HANDLER": "apps.api.exception_handler.custom_exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "HubSpot Deals ETL API",
+    "DESCRIPTION": (
+        "A Django REST API service that extracts Deal records from the HubSpot CRM API v3, "
+        "stores them in MySQL, and exposes a job-management REST API."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "CONTACT": {"name": "API Support"},
+    "TAGS": [
+        {"name": "Health", "description": "Service health check"},
+        {"name": "Scan", "description": "Extraction job lifecycle operations"},
+        {"name": "Jobs", "description": "Job listing and statistics"},
+    ],
 }
 
 # Password validation
